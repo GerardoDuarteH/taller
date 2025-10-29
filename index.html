@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de Recolección de Datos</title>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap 5 CDN -->
+    <link href="bootstrap.min.css" rel="stylesheet">
+</head>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card-header h4 {
+        margin: 0;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+
+    .card-body>.row,
+    .mb-3 {
+        margin-bottom: 1.2rem;
+    }
+
+    .legend-title {
+        color: #0d6efd;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<body class="bg-light">
+
+    <div class="container mt-5 mb-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4>Ficha de Información del Predio</h4>
+            </div>
+            <div class="card-body">
+                <form id="fichaForm" novalidate autocomplete="off" enctype="multipart/form-data">
+                    <fieldset class="mb-4">
+                        <legend class="legend-title">Ubicación</legend>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="nomenclatura" class="form-label">Nomenclatura Vial</label>
+                                <select class="form-select" id="via" name="via" required>
+                                    <option value="">Seleccione una via</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="nro_puerta" class="form-label">Número</label>
+                                <input type="text" class="form-control" id="nro_puerta" name="nro_puerta" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="manzana" class="form-label">Manzana</label>
+                                <input type="text" class="form-control" id="manzana" name="manzana" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="lote" class="form-label">Lote</label>
+                                <input type="text" class="form-control" id="lote" name="lote" required>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="legend-title">Infraestructura</legend>
+                        <div class="row mb-3">
+                            <div class="col-md-9">
+                                <label for="material" class="form-label">Tipo de Material</label>
+                                <select class="form-select" id="material" name="material" required>
+                                    <option value="">Seleccione un tipo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="pisos" class="form-label">Número de Pisos</label>
+                                <input type="number" class="form-control" id="pisos" name="pisos" min="0" required>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="legend-title">Servicios básicos</legend>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="suministro_luz" class="form-label">N° Suministro de Luz</label>
+                                <input type="text" class="form-control" id="suministro_luz" name="suministro_luz">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="suministro_agua" class="form-label">N° Suministro de Agua</label>
+                                <input type="text" class="form-control" id="suministro_agua" name="suministro_agua">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="legend-title">Fotografía y coordenadas</legend>
+                        <div class="mb-3">
+                            <label for="foto" class="form-label">Fotografía de la Fachada</label>
+                            <input class="form-control" type="file" id="foto" name="foto"
+                                accept="image/jpeg, image/png, image/webp" required>
+                            <div class="text-center mt-3">
+                                <small class="text-muted">Vista previa:</small>
+                                <br>
+                                <img id="preview" src="#" alt="Vista previa" class="img-thumbnail d-none" width="250">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="latitud" class="form-label">Latitud</label>
+                                <input type="text" class="form-control" id="latitud" name="latitud" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="longitud" class="form-label">Longitud</label>
+                                <input type="text" class="form-control" id="longitud" name="longitud" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3 text-center">
+                            <button type="button" class="btn btn-outline-primary" id="btnGPS">Obtener Ubicación</button>
+                            <div id="gpsStatus" class="form-text mt-2"></div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="legend-title">Datos del registro</legend>
+                        <div class="row mb-3">
+                            <div class="col-md-9">
+                                <label for="responsable" class="form-label">Responsable</label>
+                                <select class="form-select" id="responsable" name="responsable" required>
+                                    <option value="">Seleccione un responsable</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="fecha" class="form-label">Fecha</label>
+                                <input type="date" class="form-control" id="fecha" name="fecha" required readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="observaciones" class="form-label">Observaciones</label>
+                            <textarea class="form-control" id="observaciones" name="observaciones" rows="2"
+                                required></textarea>
+                        </div>
+                    </fieldset>
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success me-2">Guardar Información</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Asigna la fecha actual en el input de fecha
+        function setFechaActual() {
+            const fechaInput = document.getElementById('fecha');
+            const hoy = new Date().toISOString().split('T')[0];
+            fechaInput.value = hoy;
+        }
+
+        // Vista previa de la imagen
+        document.getElementById('foto').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('preview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "#";
+                preview.classList.add('d-none');
+            }
+        });
+
+        // Transforma texto a mayúsculas en todos los inputs de texto y textareas
+        const inputsTexto = document.querySelectorAll('input[type="text"], textarea');
+        inputsTexto.forEach(input => {
+            input.addEventListener('input', () => {
+                input.value = input.value.toUpperCase();
+            });
+        });
+
+        // Manejo de envío del formulario (único submit)
+        document.getElementById('fichaForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const form = e.target;
+
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            } else {
+                form.classList.remove('was-validated');
+            }
+
+            const formData = new FormData(form);
+
+            fetch('guardar.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.status === 'success') {
+                    form.reset();
+                    setFechaActual();
+                    const preview = document.getElementById('preview');
+                    preview.src = '#';
+                    preview.classList.add('d-none');
+                }
+            })
+            .catch(err => alert("Error al enviar: " + err));
+        });
+
+        // Botón para obtener coordenadas GPS
+        document.getElementById('btnGPS').addEventListener('click', function () {
+            const status = document.getElementById('gpsStatus');
+            status.textContent = "Obteniendo ubicación...";
+
+            if (!navigator.geolocation) {
+                status.textContent = "Geolocalización no es compatible con este navegador.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lon = position.coords.longitude.toFixed(6);
+
+                    document.getElementById('latitud').value = lat;
+                    document.getElementById('longitud').value = lon;
+                    status.textContent = "Ubicación capturada con éxito.";
+                },
+                function (error) {
+                    switch (error.code) {
+                        case error.PERMISSION_DENIED:
+                            status.textContent = "Permiso denegado para obtener ubicación.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            status.textContent = "Ubicación no disponible.";
+                            break;
+                        case error.TIMEOUT:
+                            status.textContent = "Tiempo de espera agotado.";
+                            break;
+                        default:
+                            status.textContent = "Error al obtener ubicación.";
+                            break;
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        });
+
+        // Reset del formulario
+        document.getElementById('fichaForm').addEventListener('reset', function () {
+            setTimeout(() => {
+                setFechaActual();
+                const preview = document.getElementById('preview');
+                preview.src = '#';
+                preview.classList.add('d-none');
+                document.getElementById('gpsStatus').textContent = '';
+            }, 0);
+        });
+
+        // Establece la fecha actual al cargar la página y rellena selects
+        window.addEventListener('DOMContentLoaded', function () {
+            setFechaActual();
+
+            fetch('datos_select.php')
+                .then(response => response.json())
+                .then(data => {
+                    // Llenar select de vías
+                    const selectVias = document.getElementById('via');
+                    data.vias.forEach(via => {
+                        const option = document.createElement('option');
+                        option.value = via.id;
+                        option.textContent = via.nombre.toUpperCase();
+                        selectVias.appendChild(option);
+                    });
+
+                    // Llenar select de materiales
+                    const selectMaterial = document.getElementById('material');
+                    data.material.forEach(mat => {
+                        const option = document.createElement('option');
+                        option.value = mat.id;
+                        option.textContent = mat.nombre.toUpperCase();
+                        selectMaterial.appendChild(option);
+                    });
+
+                    // Llenar select de responsables
+                    const selectResp = document.getElementById('responsable');
+                    data.responsables.forEach(resp => {
+                        const option = document.createElement('option');
+                        option.value = resp.id;
+                        option.textContent = resp.nombre.toUpperCase();
+                        selectResp.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error cargando datos de selectores:', error);
+                });
+        });
+    </script>
+
+</body>
+</html>
